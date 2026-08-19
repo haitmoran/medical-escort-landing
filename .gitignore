@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.netlify/
+.vscode/
+.idea/
+*.log
+
+# Internal launch notes
+COMPLIANCE_CHECKLIST.md
+
+# Retained draft and unused media
+assets/logo-gold-emblem-clean.webp
+assets/logo-mark.svg
+assets/medical-equipment-backpack.jpeg
+assets/medical-equipment-complete-cutout.png
+assets/medical-equipment-complete-cutout.webp
+assets/medical-equipment-composite-mobile.png
+assets/medical-equipment-composite-mobile.webp
+assets/medical-equipment-composite.png
+assets/medical-equipment-composite.webp
+assets/medical-monitor-transparent.png
