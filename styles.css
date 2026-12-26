@@ -1199,6 +1199,17 @@ h2 em {
   font-size: 2.0625rem;
   letter-spacing: -0.08em;
 }
+.client-logo.vivo {
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.client-logo.vivo span {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 
 .logo-divider {
   width: 1px;
