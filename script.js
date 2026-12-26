@@ -384,31 +384,45 @@ if (form) {
       return;
     }
 
-    try {
-      form.setAttribute("aria-busy", "true");
-      submitButton.disabled = true;
-      submitButton.textContent = uiCopy.sending;
+const payload = Object.fromEntries(new FormData(form));
 
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-
-      const result = await response.json().catch(() => null);
-      const succeeded = result && (result.success === true || result.success === "true");
-      if (!response.ok || !succeeded) throw new Error("Form request failed");
-
-      form.reset();
-      status.textContent = uiCopy.success;
-      status.className = "form-status is-success";
-    } catch {
-      status.textContent = uiCopy.error;
-      status.className = "form-status is-error";
-    } finally {
-      form.removeAttribute("aria-busy");
+    // Show success immediately; delivery continues in the background.
+    form.reset();
+    status.textContent = uiCopy.success;
+    status.className = "form-status is-success";
+    submitButton.disabled = true;
+    window.setTimeout(() => {
       submitButton.disabled = false;
-      submitButton.innerHTML = submitButtonMarkup;
-    }
+    }, 3000);
+
+    const deliver = async (attempt = 1) => {
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        });
+
+        const result = await response.json().catch(() => null);
+        const succeeded = result && (result.success === true || result.success === "true");
+        if (!response.ok || !succeeded) throw new Error("Form request failed");
+      } catch {
+        if (attempt < 3) {
+          window.setTimeout(() => deliver(attempt + 1), attempt * 5000);
+          return;
+        }
+
+        // Delivery failed after retries: restore the enquiry so it can be resent.
+        Object.entries(payload).forEach(([name, value]) => {
+          const field = form.elements.namedItem(name);
+          if (field && "value" in field) field.value = value;
+        });
+        status.textContent = uiCopy.error;
+        status.className = "form-status is-error";
+      }
+    };
+
+    deliver();
   });
 }
