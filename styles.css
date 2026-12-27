@@ -2538,7 +2538,7 @@ html[data-a11y-contrast="high"] :where(.legal-document a, .legal-toc a) {
   html { scroll-padding-top: 76px; }
   .container { width: min(calc(100% - 32px), var(--container)); }
   .a11y-widget {
-    inset-block-end: calc(132px + env(safe-area-inset-bottom));
+    inset-block-end: calc(12px + env(safe-area-inset-bottom));
     inset-inline-end: 16px;
   }
   .a11y-widget__trigger { min-width: 104px; min-height: 50px; padding-inline: 14px; }
