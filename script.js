@@ -426,3 +426,26 @@ const payload = Object.fromEntries(new FormData(form));
     deliver();
   });
 }
+
+// Hide the sticky mobile CTA while an identical contact CTA is on screen.
+(() => {
+  const sticky = document.querySelector(".mobile-sticky-cta");
+  if (!sticky || !("IntersectionObserver" in window)) return;
+  const watched = [
+    document.querySelector(".hero-actions .button-primary"),
+    document.querySelector("#contact"),
+  ].filter(Boolean);
+  if (!watched.length) return;
+  const visible = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      sticky.classList.toggle("is-hidden", visible.size > 0);
+    },
+    { threshold: 0.15 }
+  );
+  watched.forEach((el) => observer.observe(el));
+})();
